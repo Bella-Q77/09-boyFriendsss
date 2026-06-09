@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间管理大师</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 用户信息收集界面 -->
+    <div class="setup-screen" id="setup-screen">
+        <div class="setup-container">
+            <h1 class="setup-title">时间管理大师</h1>
+            <p class="setup-subtitle">让我们先了解一下你</p>
+            
+            <!-- 性别选择 -->
+            <div class="setup-section">
+                <h3 class="setup-section-title">你是？</h3>
+                <div class="gender-options" id="gender-options">
+                    <div class="gender-option" data-gender="male">
+                        <div class="gender-icon">👦</div>
+                        <div class="gender-label">男生</div>
+                    </div>
+                    <div class="gender-option" data-gender="female">
+                        <div class="gender-icon">👧</div>
+                        <div class="gender-label">女生</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 年龄选择 -->
+            <div class="setup-section">
+                <h3 class="setup-section-title">你的年龄段？</h3>
+                <div class="age-options" id="age-options">
+                    <div class="age-option" data-age="18-20">
+                        <div class="age-range">18-20岁</div>
+                        <div class="age-desc">青春校园</div>
+                    </div>
+                    <div class="age-option" data-age="21-25">
+                        <div class="age-range">21-25岁</div>
+                        <div class="age-desc">初入职场</div>
+                    </div>
+                    <div class="age-option" data-age="26-30">
+                        <div class="age-range">26-30岁</div>
+                        <div class="age-desc">事业上升</div>
+                    </div>
+                    <div class="age-option" data-age="31+">
+                        <div class="age-range">31岁以上</div>
+                        <div class="age-desc">成熟稳重</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 开始按钮 -->
+            <button class="start-btn" id="start-btn" disabled>
+                开始体验
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- 左侧联系人列表 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-header-top">
+                    <h2>时间管理大师</h2>
+                    <button class="switch-profile-btn" id="switch-profile-btn" title="切换身份">
+                        🔄 切换身份
+                    </button>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索聊天对象" id="search-input">
+                </div>
+            </div>
+            <div class="contacts-list" id="contacts-list">
+                <!-- 联系人列表将通过JS动态生成 -->
+            </div>
+            <!-- 添加好友按钮 -->
+            <div class="add-friend-section">
+                <button class="add-friend-btn" id="add-friend-btn">
+                    <span class="add-friend-icon">+</span>
+                    <span>添加新的聊天对象</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 添加好友模态框 -->
+        <div class="modal-overlay" id="add-friend-modal" style="display: none;">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h3>添加新的聊天对象</h3>
+                    <button class="modal-close-btn" id="modal-close-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <!-- 推荐选项 -->
+                    <div class="form-section">
+                        <label class="form-section-title">推荐选择</label>
+                        <div class="recommended-friends" id="recommended-friends">
+                            <!-- 5个推荐选项将通过JS动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <div class="divider">
+                        <span>或</span>
+                    </div>
+                    
+                    <!-- 搜索添加 -->
+                    <div class="form-section">
+                        <label class="form-section-title">搜索添加</label>
+                        <div class="search-add-section">
+                            <div class="search-input-wrapper">
+                                <input type="text" id="search-friend-input" placeholder="输入人物名称（如：肖战、杨紫、路飞等）">
+                                <button class="search-btn" id="search-friend-btn">🔍 搜索</button>
+                            </div>
+                            <div class="search-result" id="search-result" style="display: none;">
+                                <!-- 搜索结果将通过JS动态生成 -->
+                            </div>
+                            <div class="search-loading" id="search-loading" style="display: none;">
+                                <div class="loading-spinner"></div>
+                                <span>正在搜索人物信息...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divider">
+                        <span>或</span>
+                    </div>
+                    
+                    <!-- 自定义添加 -->
+                    <div class="form-section">
+                        <label class="form-section-title">自定义添加</label>
+                        <form id="add-friend-form">
+                            <div class="form-group">
+                                <label for="friend-name">名字 *</label>
+                                <input type="text" id="friend-name" placeholder="输入名字" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="friend-avatar">头像 (emoji) *</label>
+                                <input type="text" id="friend-avatar" placeholder="例如：😊 或 输入emoji" required>
+                                <div class="emoji-picker-mini" id="emoji-picker-mini">
+                                    <span class="emoji-option" data-emoji="😊">😊</span>
+                                    <span class="emoji-option" data-emoji="😍">😍</span>
+                                    <span class="emoji-option" data-emoji="😎">😎</span>
+                                    <span class="emoji-option" data-emoji="🤴">🤴</span>
+                                    <span class="emoji-option" data-emoji="👸">👸</span>
+                                    <span class="emoji-option" data-emoji="🦸">🦸</span>
+                                    <span class="emoji-option" data-emoji="🧙">🧙</span>
+                                    <span class="emoji-option" data-emoji="💃">💃</span>
+                                    <span class="emoji-option" data-emoji="🕺">🕺</span>
+                                    <span class="emoji-option" data-emoji="⭐">⭐</span>
+                                    <span class="emoji-option" data-emoji="🌙">🌙</span>
+                                    <span class="emoji-option" data-emoji="🎸">🎸</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="friend-personality">性格描述</label>
+                                <textarea id="friend-personality" placeholder="描述一下这个聊天对象的性格特点..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="friend-greeting">欢迎语</label>
+                                <input type="text" id="friend-greeting" placeholder="第一次见面时说的话">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="modal-cancel-btn">取消</button>
+                    <button class="btn-primary" id="modal-save-btn">添加</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧聊天区域 -->
+        <div class="chat-area">
+            <!-- 默认欢迎界面 -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-content">
+                    <h1>时间管理大师</h1>
+                    <p>选择左侧的聊天对象开始对话</p>
+                    <p class="subtitle">10位男朋友已准备就绪，等待你的翻牌~</p>
+                </div>
+            </div>
+
+            <!-- 聊天界面 -->
+            <div class="chat-window" id="chat-window" style="display: none;">
+                <div class="chat-header" id="chat-header">
+                    <div class="chat-header-avatar" id="chat-header-avatar"></div>
+                    <div class="chat-header-info">
+                        <div class="chat-header-name" id="chat-header-name"></div>
+                        <div class="chat-header-status" id="chat-header-status">在线</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <!-- 聊天消息将通过JS动态生成 -->
+                </div>
+                <div class="chat-input-area">
+                    <div class="input-tools">
+                        <button class="tool-btn" id="emoji-btn" title="表情">😊</button>
+                        <button class="tool-btn" id="file-btn" title="文件">📁</button>
+                        <input type="file" id="file-input" style="display: none;" multiple>
+                    </div>
+                    <!-- 表情包选择器 -->
+                    <div class="emoji-picker" id="emoji-picker" style="display: none;">
+                        <div class="emoji-tabs" id="emoji-tabs">
+                            <!-- 表情分类标签将通过JS动态生成 -->
+                        </div>
+                        <div class="emoji-category">
+                            <div class="emoji-category-title" id="emoji-category-title">😊 表情</div>
+                            <div class="emoji-grid" id="emoji-grid">
+                                <!-- 表情将通过JS动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 文件预览区域 -->
+                    <div class="file-preview" id="file-preview" style="display: none;">
+                        <div class="file-preview-header">
+                            <span>待发送文件</span>
+                            <button class="clear-files-btn" id="clear-files-btn">清除</button>
+                        </div>
+                        <div class="file-preview-list" id="file-preview-list">
+                            <!-- 文件预览将通过JS动态生成 -->
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <textarea id="message-input" placeholder="输入消息..."></textarea>
+                    </div>
+                    <button class="send-btn" id="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
