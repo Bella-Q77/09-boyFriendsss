@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间管理大师 - 聊天应用</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-avatar">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRkU0RTEiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIxNSIgcj0iNSIgZmlsbD0iIzY2NjY2NiIvPgo8cGF0aCBkPSJNMTAgMzBDMTAgMjUuNTgxOCAxNC40Nzc1IDIyIDIwIDIyQzI1LjUyMjUgMjIgMzAgMjUuNTgxOCAzMCAzMEgxMFoiIGZpbGw9IiM2NjY2NjYiLz4KPC9zdmc+" alt="我的头像">
+                </div>
+                <div class="user-info">
+                    <div class="user-name">我</div>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索">
+            </div>
+            
+            <div class="contacts-list" id="contactsList">
+            </div>
+        </div>
+        
+        <div class="chat-area">
+            <div class="chat-header" id="chatHeader">
+                <div class="chat-avatar" id="chatAvatar">
+                    <img src="" alt="">
+                </div>
+                <div class="chat-info">
+                    <div class="chat-name" id="chatName">选择一个男朋友开始聊天</div>
+                    <div class="chat-status" id="chatStatus">在线</div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <p>欢迎来到「时间管理大师」</p>
+                    <p>请从左侧选择一个男朋友开始聊天 💬</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <div class="input-toolbar">
+                    <button class="toolbar-btn" title="表情">😊</button>
+                    <button class="toolbar-btn" title="文件">📁</button>
+                </div>
+                <div class="input-box">
+                    <textarea id="messageInput" placeholder="输入消息..."></textarea>
+                </div>
+                <div class="send-area">
+                    <button id="sendBtn" class="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="data.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
