@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间管理大师</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧联系人列表 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>时间管理大师</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索聊天对象" id="search-input">
+                </div>
+            </div>
+            <div class="contacts-list" id="contacts-list">
+                <!-- 联系人列表将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <!-- 右侧聊天区域 -->
+        <div class="chat-area">
+            <!-- 默认欢迎界面 -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-content">
+                    <h1>时间管理大师</h1>
+                    <p>选择左侧的聊天对象开始对话</p>
+                    <p class="subtitle">10位男朋友已准备就绪，等待你的翻牌~</p>
+                </div>
+            </div>
+
+            <!-- 聊天界面 -->
+            <div class="chat-window" id="chat-window" style="display: none;">
+                <div class="chat-header" id="chat-header">
+                    <div class="chat-header-avatar" id="chat-header-avatar"></div>
+                    <div class="chat-header-info">
+                        <div class="chat-header-name" id="chat-header-name"></div>
+                        <div class="chat-header-status" id="chat-header-status">在线</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <!-- 聊天消息将通过JS动态生成 -->
+                </div>
+                <div class="chat-input-area">
+                    <div class="input-tools">
+                        <button class="tool-btn" id="emoji-btn" title="表情">😊</button>
+                        <button class="tool-btn" id="file-btn" title="文件">📁</button>
+                        <input type="file" id="file-input" style="display: none;" multiple>
+                    </div>
+                    <!-- 表情包选择器 -->
+                    <div class="emoji-picker" id="emoji-picker" style="display: none;">
+                        <div class="emoji-tabs" id="emoji-tabs">
+                            <!-- 表情分类标签将通过JS动态生成 -->
+                        </div>
+                        <div class="emoji-category">
+                            <div class="emoji-category-title" id="emoji-category-title">😊 表情</div>
+                            <div class="emoji-grid" id="emoji-grid">
+                                <!-- 表情将通过JS动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 文件预览区域 -->
+                    <div class="file-preview" id="file-preview" style="display: none;">
+                        <div class="file-preview-header">
+                            <span>待发送文件</span>
+                            <button class="clear-files-btn" id="clear-files-btn">清除</button>
+                        </div>
+                        <div class="file-preview-list" id="file-preview-list">
+                            <!-- 文件预览将通过JS动态生成 -->
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <textarea id="message-input" placeholder="输入消息..."></textarea>
+                    </div>
+                    <button class="send-btn" id="send-btn">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
